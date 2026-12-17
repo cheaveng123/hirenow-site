@@ -7,12 +7,20 @@
 <meta name="description" content="How to delete your HireNow account and what happens to your data.">
 <link rel="canonical" href="https://hirenowjobs.com/delete-account/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#288BE4">
+<meta property="og:image" content="https://hirenowjobs.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
 <style>
-  :root { --primary: #0891B2; --grad-start: #0B7F99; --bg: #F3F6F5; --card: #FFFFFF; --border: #E6EDEF; --text: #12303C; --muted: #6A7C84; --link: #0B7F99; }
-  @media (prefers-color-scheme: dark) { :root { --bg: #0D1E28; --card: #14293A; --border: #22394A; --text: #E8F1F4; --muted: #9AB0B8; --link: #5CD0E8; } }
+  :root { --primary: #288BE4; --grad-start: #288BE4; --bg: #F7F7F6; --card: #FFFFFF; --border: #E9E9E8; --text: #414141; --muted: #777777; --link: #288BE4; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #414141; --card: #414141; --border: #414141; --text: #E9E9E8; --muted: #A9A9A9; --link: #7DB8F0; } }
   * { box-sizing: border-box; }
   html, body { margin: 0; }
   html { scroll-behavior: smooth; }
@@ -20,12 +28,13 @@
   .hero { background: linear-gradient(160deg, var(--grad-start), var(--primary)); color: #fff; padding: 28px 16px 40px; }
   .wrap { max-width: 760px; margin: 0 auto; }
   .brand { display: inline-flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; margin-bottom: 28px; }
-  .brand svg { width: 34px; height: 34px; border-radius: 9px; box-shadow: 0 0 0 1px rgba(255,255,255,.25); }
+  .brand-mark { display: grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 9px; background: #fff; box-shadow: 0 0 0 1px rgba(255,255,255,.25); }
+  .brand-mark img { width: 66%; height: auto; display: block; }
   .brand span { font: 800 18px/1 "Plus Jakarta Sans", Inter, sans-serif; }
   h1 { font: 800 clamp(28px, 6vw, 38px)/1.15 "Plus Jakarta Sans", Inter, sans-serif; letter-spacing: -.5px; margin: 0 0 8px; }
   .hero .meta { margin: 0; color: #fff; opacity: .9; font-size: 14px; }
   main { padding: 0 16px 48px; }
-  .card { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 24px 20px; margin-top: -20px; box-shadow: 0 8px 22px rgba(18,48,60,.06); overflow-wrap: anywhere; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 24px 20px; margin-top: -20px; box-shadow: 0 8px 22px rgba(65,65,65,.06); overflow-wrap: anywhere; }
   @media (min-width: 640px) { .card { padding: 36px 40px; } }
   h2 { font: 800 20px/1.3 "Plus Jakarta Sans", Inter, sans-serif; margin: 8px 0 12px; }
   h3 { font: 700 17px/1.35 "Plus Jakarta Sans", Inter, sans-serif; margin: 28px 0 8px; scroll-margin-top: 16px; }
@@ -52,7 +61,7 @@
   <header class="hero">
     <div class="wrap">
       <a class="brand" href="/" aria-label="HireNow home">
-        <svg viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" fill="#0891B2"/><path d="M328 360V696M328 520H696V696" fill="none" stroke="#fff" stroke-width="144" stroke-linecap="round" stroke-linejoin="round"/><circle cx="696" cy="272" r="88" fill="#FFAF22"/></svg>
+        <span class="brand-mark"><img src="/logo.svg" alt="" width="24" height="20"></span>
         <span>HireNow</span>
       </a>
       <h1>Delete your HireNow account</h1>
@@ -71,20 +80,20 @@
 <h3 id="by-email">Option 2: Ask us by email (no app needed)</h3>
 <p>Email us from the address you use for HireNow, with the subject <strong>Delete my account</strong>. Include the email or phone number on the account so we can find it.</p>
 <p><a class="btn" href="mailto:support@hirenowjobs.com?subject=Delete%20my%20account">Email support@hirenowjobs.com</a></p>
-<p>We may ask you to confirm that the account is yours. We delete it within 30 days and reply to confirm.</p>
+<p>We may ask you to confirm that the account is yours. We aim to complete verified requests within 30 days and reply to confirm. Never send a password or verification code.</p>
 
 <h3 id="what-is-deleted">What is deleted</h3>
 <ul>
 <li>Your profile: name, phone number, photo, bio, location and banner.</li>
 <li>Your job listings: closed and removed from HireNow.</li>
 <li>Your login: you can no longer sign in with that account.</li>
-<li>The rest of your account data is deleted or anonymized within 90 days.</li>
+<li>After 90 days, scheduled cleanup deletes saved jobs, preferences, device registrations, notifications and account-linked search and job activity.</li>
 </ul>
 
 <h3 id="what-is-kept">What is kept, and for how long</h3>
 <ul>
-<li>Messages and applications you sent stay with the people you sent them to, shown as from &quot;Deleted user&quot;.</li>
-<li>Consent and moderation records (for example reports and bans): kept for 3 years to handle disputes and prove compliance.</li>
+<li>Recipients may see messages and applications under &quot;Deleted user&quot; during cleanup. The scheduled cleanup removes application messages and replaces sent chat text after the 90-day period. New CV and chat file links are restricted after closure. Existing links may work until expiry. Cleanup also removes CVs, chat attachments and profile and listing images linked to your account from active storage. Public image links may work until removal. Larger batches and failures are retried on later runs. Backups and cached copies may persist until replaced. Contact support if files remain accessible. Recipients may have saved their own copies.</li>
+<li>We normally keep consent logs and moderation actions for up to three years from creation to document permissions, investigate abuse and resolve disputes.</li>
 <li>Payment and tax records: kept as long as Cambodian tax and accounting law requires. Card details are handled by Google or Apple and never reach us.</li>
 </ul>
 
