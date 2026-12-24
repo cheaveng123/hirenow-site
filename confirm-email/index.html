@@ -5,129 +5,150 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light only">
+<meta name="theme-color" content="#155FAF">
 <title>Confirming your email · HireNow</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<!--
+  The page the confirmation email opens. Same look as the email itself
+  (server/trust/email-html.ts): HireNow's Home header in deep blue
+  (#155FAF → #1669BB) with "HireNow" and the headline in white, Home's shallow
+  curve with its glass crest (/email/curve.png, top row #1669BB) into a white
+  card, left-aligned text, one plain blue button and a "Need help?" row.
+  System fonts, light only, no icons on the headline.
+-->
 <style>
   :root {
-    --primary: #0891B2; --deep: #14324A; --grad-start: #0B7F99; --tint: #DCF1F6;
-    --bg: #F3F6F5; --card: #FFFFFF; --border: #E6EDEF; --text: #12303C; --muted: #6A7C84;
-    --sun: #F5A524; --cream: #FFF1D2; --cream-ink: #7A4300; --danger: #C0392B; --danger-tint: #FBEAE6;
-    --shadow: 0 8px 22px rgba(18, 48, 60, .08);
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #0D1E28; --card: #14293A; --border: #22394A; --text: #E8F1F4; --muted: #9AB0B8;
-      --tint: #10394A; --cream: #3A2A10; --cream-ink: #FFD48A; --danger-tint: #3D1F1B; --danger: #F08A7E;
-      --shadow: 0 8px 22px rgba(0, 0, 0, .35);
-    }
+    --brand: #288BE4;
+    --head-top: #155FAF; --head-end: #1669BB; --head-light: rgba(103, 193, 255, .42);
+    --panel: #F6F8FA; --card: #FFFFFF; --soft: #F6F8FA; --border: #E9E9E8; --tint: #ECF4FC;
+    --text: #414141; --body: #555B62; --secondary: #6B7178; --faint: #8B929A;
+    --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; }
   body {
-    min-height: 100vh; background: var(--bg); color: var(--text);
-    font: 400 15px/1.55 Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
-    -webkit-font-smoothing: antialiased;
+    min-height: 100vh; background: var(--panel); color: var(--text);
+    font: 400 16px/1.6 var(--font);
+    -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%;
   }
-  .hero {
-    background: linear-gradient(160deg, var(--grad-start), var(--primary));
-    padding: 28px 16px 96px; color: #fff;
+  .frame { max-width: 620px; margin: 0 auto; padding: 40px 16px 32px; }
+  .card { background: var(--card); border-radius: 20px; overflow: hidden; box-shadow: 0 1px 2px rgba(65, 65, 65, .04), 0 12px 32px rgba(65, 65, 65, .06); }
+
+  /* Header: solid blue everywhere, the gradient and the soft light on top. */
+  .head {
+    background-color: var(--head-end);
+    background-image:
+      radial-gradient(55% 120% at 95% 0%, var(--head-light) 0%, rgba(103, 193, 255, 0) 72%),
+      radial-gradient(45% 80% at 0% 10%, rgba(255, 255, 255, .10) 0%, rgba(255, 255, 255, 0) 70%),
+      linear-gradient(180deg, var(--head-top) 0%, var(--head-end) 100%);
+    padding: 30px 40px 4px; color: #fff;
   }
-  .brand { max-width: 440px; margin: 0 auto; display: flex; align-items: center; gap: 10px; }
-  .brand svg { width: 36px; height: 36px; border-radius: 10px; box-shadow: 0 0 0 1px rgba(255,255,255,.25); }
-  .brand span { font: 800 19px/1 "Plus Jakarta Sans", Inter, sans-serif; letter-spacing: -.2px; }
-  main { max-width: 440px; margin: -72px auto 0; padding: 0 16px 40px; }
-  .card {
-    background: var(--card); border: 1px solid var(--border); border-radius: 22px;
-    box-shadow: var(--shadow); padding: 32px 24px 28px; text-align: center;
-  }
-  .badge {
-    width: 76px; height: 76px; border-radius: 50%; margin: 0 auto 20px;
-    display: grid; place-items: center; background: var(--tint); color: var(--primary);
-  }
-  .badge svg { width: 38px; height: 38px; }
-  .is-warn .badge { background: var(--cream); color: var(--cream-ink); }
-  .is-error .badge { background: var(--danger-tint); color: var(--danger); }
-  h1 { font: 800 24px/32px "Plus Jakarta Sans", Inter, sans-serif; letter-spacing: -.3px; margin: 0 0 10px; color: var(--text); }
-  p { margin: 0 auto; max-width: 34ch; color: var(--muted); }
-  .steps { text-align: left; margin: 22px 0 0; padding: 16px; border-radius: 16px; background: var(--bg); list-style: none; counter-reset: s; }
-  .steps li { counter-increment: s; display: flex; gap: 12px; align-items: flex-start; color: var(--text); font-size: 14px; line-height: 20px; }
+  .wordmark { font: 800 20px/24px var(--font); letter-spacing: -.4px; }
+  h1 { margin: 30px 0 0; font: 700 28px/36px var(--font); letter-spacing: -.5px; color: #fff; }
+  .curve { display: block; width: 100%; height: auto; }
+
+  .content { padding: 10px 40px 0; }
+  .message { margin: 0; color: var(--body); font-size: 16px; line-height: 26px; }
+
+  .steps { margin: 22px 0 0; padding: 16px 18px; border-radius: 14px; background: var(--soft); list-style: none; counter-reset: step; }
+  .steps li { counter-increment: step; display: flex; gap: 12px; align-items: flex-start; color: var(--text); font-size: 15px; line-height: 24px; }
   .steps li + li { margin-top: 12px; }
   .steps li::before {
-    content: counter(s); flex: none; width: 22px; height: 22px; border-radius: 50%;
-    background: var(--primary); color: #fff; font: 600 12px/22px Inter, sans-serif; text-align: center;
+    content: counter(step); flex: none; width: 24px; height: 24px; border-radius: 12px;
+    background: var(--tint); color: var(--text); font: 700 12px/24px var(--font); text-align: center;
   }
+
   .btn {
-    display: flex; align-items: center; justify-content: center; min-height: 50px; margin-top: 24px;
-    border-radius: 999px; background: var(--primary); color: #fff; text-decoration: none;
-    font: 600 16px/1 Inter, sans-serif;
+    display: block; margin-top: 24px; padding: 14px 30px; border-radius: 12px;
+    background: var(--brand); color: #fff; text-align: center; text-decoration: none;
+    font: 600 16px/22px var(--font);
   }
-  .btn:active { transform: scale(.98); }
-  .btn:focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; }
-  .hint { margin-top: 12px; font-size: 13px; }
-  .is-busy .badge svg { animation: spin 1s linear infinite; }
-  @keyframes spin { to { transform: rotate(360deg); } }
-  @media (prefers-reduced-motion: reduce) { .is-busy .badge svg { animation: none; } }
-  footer { text-align: center; color: var(--muted); font-size: 12px; margin-top: 20px; }
+  .btn:active { opacity: .88; }
+  .btn:focus-visible { outline: 3px solid var(--head-top); outline-offset: 3px; }
+  .hint { margin: 14px 0 0; color: var(--secondary); font-size: 14px; line-height: 22px; }
+
+  /* "Confirming…": three dots, as in the app. */
+  .dots { display: flex; gap: 6px; margin-top: 20px; }
+  .dots span { width: 8px; height: 8px; border-radius: 4px; background: var(--brand); opacity: .35; animation: pulse 1.2s ease-in-out infinite; }
+  .dots span:nth-child(2) { animation-delay: .15s; }
+  .dots span:nth-child(3) { animation-delay: .3s; }
+  @keyframes pulse { 0%, 100% { opacity: .35; } 40% { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .dots span { animation: none; opacity: .7; } }
+
+  .help { margin-top: 28px; padding: 22px 0 34px; border-top: 1px solid var(--border); }
+  .help strong { display: block; font: 600 15px/22px var(--font); color: var(--text); }
+  .help span { display: block; padding-top: 2px; font-size: 14px; line-height: 22px; color: var(--secondary); }
+  a.plain { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+
+  footer { margin: 22px 8px 0; text-align: center; color: var(--faint); font-size: 12px; line-height: 19px; }
   footer a { color: inherit; }
+
+  /* Phones: the card fills the screen, like an app page. */
+  @media (max-width: 520px) {
+    body { background: var(--card); }
+    .frame { padding: 0 0 calc(24px + env(safe-area-inset-bottom)); }
+    .card { border-radius: 0; box-shadow: none; }
+    .head { padding: calc(26px + env(safe-area-inset-top)) 22px 2px; }
+    h1 { font-size: 24px; line-height: 31px; }
+    .content { padding: 10px 22px 0; }
+    footer { margin: 0 22px; }
+  }
   [hidden] { display: none !important; }
 </style>
 </head>
 <body>
-  <header class="hero">
-    <div class="brand">
-      <svg viewBox="0 0 1024 1024" aria-hidden="true">
-        <rect width="1024" height="1024" fill="#0891B2"/>
-        <path d="M328 360V696M328 520H696V696" fill="none" stroke="#fff" stroke-width="144" stroke-linecap="round" stroke-linejoin="round"/>
-        <circle cx="696" cy="272" r="88" fill="#FFAF22"/>
-      </svg>
-      <span>HireNow</span>
-    </div>
-  </header>
-
-  <main>
-    <section class="card" id="card" aria-live="polite">
-      <div class="badge" id="badge"></div>
-      <h1 id="title">Confirming your email…</h1>
-      <p id="message">This only takes a moment.</p>
-      <ol class="steps" id="steps"></ol>
-      <a class="btn" id="open-app" href="manushomlojobmarketplace://verify-email" hidden>Open HireNow</a>
-      <p class="hint" id="hint" hidden>On a computer? Just open HireNow on your phone.</p>
-    </section>
-    <footer>HireNow · <a href="https://hirenowjobs.com">hirenowjobs.com</a></footer>
-  </main>
+  <div class="frame">
+    <main class="card">
+      <header class="head">
+        <div class="wordmark">HireNow</div>
+        <h1 id="title">Confirming your email…</h1>
+      </header>
+      <img class="curve" src="/email/curve.png" width="620" height="56" alt="">
+      <section class="content" id="content" aria-live="polite">
+        <p class="message" id="message">This only takes a moment.</p>
+        <div class="dots" id="dots" aria-hidden="true"><span></span><span></span><span></span></div>
+        <ol class="steps" id="steps" hidden></ol>
+        <a class="btn" id="open-app" href="manushomlojobmarketplace://verify-email" hidden>Open HireNow</a>
+        <p class="hint" id="hint" hidden>On a computer? Just open HireNow on your phone.</p>
+        <div class="help">
+          <strong>Need help?</strong>
+          <span>Write to <a class="plain" href="mailto:support@hirenowjobs.com">support@hirenowjobs.com</a>.</span>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <a href="https://hirenowjobs.com/privacy/">Privacy Policy</a> &nbsp;·&nbsp;
+      <a href="https://hirenowjobs.com/terms/">Terms of Service</a> &nbsp;·&nbsp;
+      <a href="https://hirenowjobs.com">hirenowjobs.com</a><br>
+      © <span id="year">2026</span> HireNow
+    </footer>
+  </div>
 
 <script>
 (function () {
-  var icons = {
-    check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
-    clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
-    link: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg>',
-    busy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 3a9 9 0 1 0 9 9"/></svg>',
-    alert: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v5"/><path d="M12 16.5h.01"/><circle cx="12" cy="12" r="9"/></svg>'
-  };
-  var newLink = ['Open the HireNow app.', 'Tap “Resend email” on the Check your inbox screen.', 'Open the newest email from HireNow and tap “Confirm my email”.'];
+  var newLink = ['Open the HireNow app.', 'Tap “Resend email” on the Check your inbox screen.', 'Open the newest email from HireNow and tap “Confirm email address”.'];
   var states = {
     confirmed: {
-      tone: '', icon: 'check', title: 'Email confirmed',
+      title: 'Email confirmed',
       message: 'Thank you! Your email address is confirmed. You can now post jobs on HireNow.',
       steps: ['Go back to the HireNow app.', 'It updates by itself in a few seconds. No need to tap anything.'],
       openApp: 'Open HireNow'
     },
     expired: {
-      tone: 'is-warn', icon: 'clock', title: 'This link has expired',
+      title: 'This link has expired',
       message: 'Confirmation links work once and only for 48 hours. Here’s how to get a new one:',
       steps: newLink, openApp: 'Open HireNow'
     },
     invalid: {
-      tone: 'is-warn', icon: 'link', title: 'This link isn’t complete',
+      title: 'This link isn’t complete',
       message: 'Part of the link may be missing. Tap the button in the email instead of copying the link, or get a new one:',
       steps: newLink, openApp: 'Open HireNow'
     },
     error: {
-      tone: 'is-error', icon: 'alert', title: 'Something went wrong',
+      title: 'Something went wrong',
       message: 'We couldn’t confirm your email just now. Please try the link again in a few minutes.',
       steps: [], openApp: ''
     }
@@ -135,13 +156,12 @@
   // The API that checks the token. Called in the background, so only
   // hirenowjobs.com ever shows in the address bar.
   var API = 'https://gwzknvycbzloomxhvslo.supabase.co/functions/v1/api/trust/confirm-email';
-  var card = document.getElementById('card');
+  document.getElementById('year').textContent = String(new Date().getFullYear());
 
-  function render(s) {
-    card.className = 'card' + (s.tone ? ' ' + s.tone : '');
-    document.getElementById('badge').innerHTML = icons[s.icon];
+  function render(s, busy) {
     document.getElementById('title').textContent = s.title;
     document.getElementById('message').textContent = s.message;
+    document.getElementById('dots').hidden = !busy;
     document.title = s.title + ' · HireNow';
     var list = document.getElementById('steps');
     list.innerHTML = '';
@@ -159,10 +179,10 @@
   if (token) {
     // Take the token out of the address bar straight away.
     history.replaceState(null, '', location.pathname);
-    render({ tone: 'is-busy', icon: 'busy', title: 'Confirming your email…', message: 'This only takes a moment.', steps: [], openApp: '' });
+    render({ title: 'Confirming your email…', message: 'This only takes a moment.', steps: [], openApp: '' }, true);
     var done = false;
-    var finish = function (key) { if (done) return; done = true; render(states[key] || states.error); };
-    // Slow connection: say so rather than spin forever.
+    var finish = function (key) { if (done) return; done = true; render(states[key] || states.error, false); };
+    // Slow connection: say so rather than wait forever.
     setTimeout(function () { finish('error'); }, 20000);
     fetch(API + '?token=' + encodeURIComponent(token), { method: 'POST', mode: 'cors', credentials: 'omit', cache: 'no-store' })
       .then(function (r) { return r.json().catch(function () { return {}; }); })
@@ -170,7 +190,7 @@
       .catch(function () { finish('error'); });
   } else {
     // Older emails reached this page through the server's redirect with ?status=.
-    render(states[params.get('status')] || states.invalid);
+    render(states[params.get('status')] || states.invalid, false);
   }
 })();
 </script>
