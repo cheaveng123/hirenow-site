@@ -15,30 +15,27 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
 <style>
   :root { --primary: #288BE4; --grad-start: #288BE4; --bg: #F7F7F6; --card: #FFFFFF; --border: #E9E9E8; --text: #414141; --muted: #777777; --link: #288BE4; }
   @media (prefers-color-scheme: dark) { :root { --bg: #414141; --card: #414141; --border: #414141; --text: #E9E9E8; --muted: #A9A9A9; --link: #7DB8F0; } }
   * { box-sizing: border-box; }
   html, body { margin: 0; }
   html { scroll-behavior: smooth; }
-  body { min-height: 100vh; background: var(--bg); color: var(--text); font: 400 15px/1.65 Inter, system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
+  body { min-height: 100vh; background: var(--bg); color: var(--text); font: 400 15px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
   .hero { background: linear-gradient(160deg, var(--grad-start), var(--primary)); color: #fff; padding: 28px 16px 40px; }
   .wrap { max-width: 760px; margin: 0 auto; }
   .brand { display: inline-flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; margin-bottom: 28px; }
   .brand-mark { display: grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 9px; background: #fff; box-shadow: 0 0 0 1px rgba(255,255,255,.25); }
   .brand-mark img { width: 66%; height: auto; display: block; }
-  .brand span { font: 800 18px/1 "Plus Jakarta Sans", Inter, sans-serif; }
-  h1 { font: 800 clamp(28px, 6vw, 38px)/1.15 "Plus Jakarta Sans", Inter, sans-serif; letter-spacing: -.5px; margin: 0 0 8px; }
+  .brand span { font: 800 18px/1 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  h1 { font: 800 clamp(28px, 6vw, 38px)/1.15 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; letter-spacing: -.5px; margin: 0 0 8px; }
   .hero .meta { margin: 0; color: #fff; opacity: .9; font-size: 14px; }
   main { padding: 0 16px 48px; }
   .card { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 24px 20px; margin-top: -20px; box-shadow: 0 8px 22px rgba(65,65,65,.06); overflow-wrap: anywhere; }
   @media (min-width: 640px) { .card { padding: 36px 40px; } }
-  h2 { font: 800 20px/1.3 "Plus Jakarta Sans", Inter, sans-serif; margin: 8px 0 12px; }
-  h3 { font: 700 17px/1.35 "Plus Jakarta Sans", Inter, sans-serif; margin: 28px 0 8px; scroll-margin-top: 16px; }
-  h4 { font: 600 15px/1.4 Inter, sans-serif; margin: 20px 0 6px; }
+  h2 { font: 800 20px/1.3 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; margin: 8px 0 12px; }
+  h3 { font: 700 17px/1.35 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; margin: 28px 0 8px; scroll-margin-top: 16px; }
+  h4 { font: 600 15px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; margin: 20px 0 6px; }
   p, li { color: var(--text); }
   p { margin: 0 0 12px; }
   ul, ol { margin: 0 0 12px; padding-left: 22px; }
@@ -88,7 +85,7 @@
 <p><strong>Messages.</strong> Recipients can read, save or forward what you send. Authorized personnel may access relevant material to investigate reports, respond to support requests, protect users or meet legal obligations. Use the reporting and blocking controls if someone misuses your information.</p>
 <h3 id="4-device-permissions-and-communication-choices">4. Device permissions and communication choices</h3>
 <ul>
-<li><strong>Location.</strong> With permission, we use approximate or precise coordinates while you use location features to find nearby jobs, calculate distances, display maps and request routes. Search terms, map areas and route endpoints may reach map providers. When you interact with listings, activity records can include coordinates, distance, placement and whether the listing was sponsored. A location you save to a profile or listing remains there until changed or removed. You can decline location access and search by area instead.</li>
+<li><strong>Location.</strong> With permission, we use approximate or precise coordinates while you use location features to find nearby jobs, calculate distances, display maps and request routes. Your phone's own location service works out your position under your device settings: Apple's on iPhone, and Google Play services on Android. Search terms, map areas and route endpoints may reach map providers. When you interact with listings, activity records can include coordinates, distance, placement and whether the listing was sponsored. A location you save to a profile or listing remains there until changed or removed. You can decline location access and search by area instead.</li>
 <li><strong>Camera, photos and files.</strong> We use the camera or file picker when you choose a profile image, listing photo, chat attachment or CV. Selected files may contain personal details or embedded metadata. Review them before uploading.</li>
 <li><strong>Notifications.</strong> We use device tokens to deliver messages, job alerts, new jobs from employers you follow and application updates. Lock-screen previews may reveal content. Manage permissions and previews in device settings.</li>
 <li><strong>Email and research.</strong> You can unsubscribe from promotional email and change optional research choices. If you opt in to preference research, we use job preferences without including your name, email or phone number in the research data. We may still send essential account and security notices.</li>
@@ -108,15 +105,18 @@
 <li>Resend sends our emails. Apple Push Notification service and Google Firebase Cloud Messaging deliver phone notifications, which can include a short preview of a message.</li>
 <li>Google and Apple handle sign-in when you choose them, under their own privacy policies.</li>
 <li>Telegram runs the bot used for phone verification. Telegram is an independent service: what you do in Telegram is covered by the <a href="https://telegram.org/privacy">Telegram Privacy Policy</a>.</li>
-<li>Maps in our mobile app may use Google Maps. Google may receive your IP address, device details and the map area you view, and handles them under the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</li>
-<li>Other mapping services may include OpenStreetMap, OpenFreeMap, Nominatim, Photon and OSRM. They may receive your IP address, place searches, map requests or coordinates when you use those features.</li>
-<li><strong>Photo safety checks.</strong> As our Terms of Service explain, every profile photo, cover photo, job listing photo, photo sent in chat and CV uploaded as an image is checked automatically for harmful content, without a separate prompt. Depending on the service configuration, HireNow sends the image to OpenAI or Sightengine for this check. On an iPhone with Apple's Sensitive Content Warning turned on, the phone's own check may also mark a profile or job photo as nudity. Only that result is sent to us. These checks only flag images. The image is posted or delivered as usual, and our moderators review flagged images, then decide whether to remove them. They also review profile and job photos the check could not run on. A private chat photo or CV image is shown to a moderator only if the check flags it. These checks are separate from on-device CV suggestions.</li>
-<li>Sentry receives error reports from our servers, and from the app when crash reporting is enabled, with technical context such as the request, device and app version. Apple, Google and RevenueCat process the purchase information described above.</li>
+<li>Our maps, place search and routes come from OpenStreetMap, OpenFreeMap, Nominatim, Photon, OSRM and openrouteservice (run by HeiGIT). They may receive your IP address, place searches, the map area you view or the start and end points of a route when you use those features.</li>
+<li>The Near you map is drawn inside the map component built into your phone's system: Apple's on iPhone, and Google's from Google Play services on Android. We do not use Google's paid map services. On Android, Google may receive your IP address and device details when this map opens, under the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</li>
+<li><strong>Photo safety checks.</strong> As our Terms of Service explain, every profile photo, cover photo, job listing photo, photo sent in chat and CV uploaded as an image is checked automatically for harmful content, without a separate prompt. We send the image to our own checking service, which runs on servers rented from Render in Singapore. It looks at the image in memory, sends back a score and does not keep the image. On an iPhone with Apple's Sensitive Content Warning turned on, the phone's own check may also mark a profile or job photo as nudity. Only that result is sent to us. These checks only flag images. The image is posted or delivered as usual, and our moderators review flagged images, then decide whether to remove them. They also review profile and job photos the check could not run on. A private chat photo or CV image is shown to a moderator only if the check flags it. These checks are separate from on-device CV suggestions.</li>
+<li>Sentry receives error reports and a small sample of performance measurements from the app and our servers, with technical context such as the screen or request, device model, operating system and app version. The app does not send your name, email address or IP address to Sentry. Apple, Google and RevenueCat process the purchase information described above.</li>
+<li><strong>Password check.</strong> When you create or change a password, your device and our server check it against the Have I Been Pwned list of leaked passwords. Only the first five characters of a scrambled (hashed) form of the password are sent, never the password itself.</li>
+<li>Some pictures in the app, such as the default job picture, load from Unsplash. The document viewer for CVs loads its software from jsDelivr. These services receive ordinary network requests, including your IP address, but not your files.</li>
+<li>GitHub hosts our website, hirenowjobs.com, and receives ordinary network requests from visitors.</li>
 <li>We may disclose relevant records to comply with lawful requests, protect people, investigate fraud or defend legal claims. A successor may receive relevant information during a business transfer, subject to applicable protections and notice requirements.</li>
 </ul>
 <p>Providers may process information outside Cambodia, including in the United States and the European Union. We require providers handling data on our behalf to protect it and use it only for authorized purposes. Where the law of your country requires a safeguard for these transfers, we rely on the protections in our providers' data processing terms, such as standard contractual clauses. External sites and independent services you choose to use have their own policies.</p>
 <h3 id="8-storage-legal-grounds-and-security">8. Storage, legal grounds and security</h3>
-<p>We use local storage, cookies and similar technologies for sessions, preferences, cached content and security. Website resources such as fonts may come from external servers that receive ordinary network requests. Clearing local data may sign you out but does not delete your account.</p>
+<p>We use local storage, cookies and similar technologies for sessions, preferences, cached content and security. Our website does not use analytics, advertising trackers or fonts from other companies. Clearing local data may sign you out but does not delete your account.</p>
 <p>Where the law requires a legal basis for processing, we rely on the following.</p>
 <ul>
 <li><strong>Providing the service you ask for.</strong> Your account, profile, listings, applications, messages, purchases, phone verification and the notifications you turn on.</li>
